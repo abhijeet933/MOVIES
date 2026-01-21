@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - MovieHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .details-container { padding: 40px; display: flex; gap: 40px; max-width: 1200px; margin: auto; color: white; }
+        .movie-title { font-size: 2.5rem; color: #fbc02d; margin-bottom: 10px; }
+        .meta-info { display: flex; gap: 20px; color: #94a3b8; margin-bottom: 20px; }
+        .rating-star { color: #fbc02d; font-weight: bold; }
+        .plot-text { line-height: 1.6; margin-bottom: 25px; }
+        .btn-yt { background: #ff0000; color: white; padding: 12px 25px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; margin-right: 10px; }
+        .btn-watch { background: #fbc02d; color: black; padding: 12px 25px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body style="background: #0b1014;">
+    <div id="movieDetails">
+        <p style="text-align:center; padding: 50px;">Loading details...</p>
+    </div>
+
+    <script>
+        const API_KEY = "3e848e11";
+        const imdbID = new URLSearchParams(window.location.search).get('id');
+
+        async function fetchDetails() {
+            const res = await fetch(`https://www.omdbapi.com/?i=${imdbID}&apikey=${API_KEY}&plot=full`);
+            const movie = await res.json();
+
+            if (movie.Response === "True") {
+                document.getElementById('movieDetails').innerHTML = `
+                    <div class="details-container">
+                        <img src="${movie.Poster}" style="width: 300px; border-radius: 10px;">
+                        <div>
+                            <h1 class="movie-title">${movie.Title}</h1>
+                            <div class="meta-info">
+                                <span>${movie.Year}</span>
+                                <span>${movie.Runtime}</span>
+                                <span class="rating-star"><i class="fas fa-star"></i> ${movie.imdbRating}</span>
+                            </div>
+                            <p class="plot-text">${movie.Plot}</p>
+                            <p><strong>Cast:</strong> ${movie.Actors}</p>
+                            <div style="margin-top: 30px;">
+                                <button class="btn-yt" onclick="window.open('https://www.youtube.com/results?search_query=${movie.Title}+trailer', '_blank')">
+                                    <i class="fab fa-youtube"></i> Watch Trailer
+                                </button>
+                                <button class="btn-watch" onclick="window.open('https://vidsrc.to/embed/movie/${imdbID}', '_blank')">
+                                    <i class="fas fa-play"></i> Watch Full Movie
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+        }
+        fetchDetails();
+    </script>
+</body>
+</html>

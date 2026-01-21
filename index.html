@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - JustWatch Inspired</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">Movie<span>Hub</span></h1>
+            <div class="nav-links-group">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">New</a>
+                <a href="#" class="nav-link active">Popular</a>
+                <a href="#" class="nav-link">Lists</a>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-box-top">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for movies, series & more...">
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="btn-sign-in">Sign In</button>
+            <i class="fas fa-bars menu-icon"></i>
+        </div>
+    </nav>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <h3>Discover</h3>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" data-query="Marvel">
+                    <i class="fas fa-fire"></i> Trending
+                </li>
+                <li class="sidebar-item" data-query="Action">
+                    <i class="fas fa-bolt"></i> Action
+                </li>
+                <li class="sidebar-item" data-query="Comedy">
+                    <i class="fas fa-laugh"></i> Comedy
+                </li>
+                <li class="sidebar-item" data-query="Sci-Fi">
+                    <i class="fas fa-flask"></i> Sci-Fi
+                </li>
+                <li class="sidebar-item" data-query="Animation">
+                    <i class="fas fa-child"></i> Kids
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="genre-pills">
+                <button class="pill active" data-query="Marvel">Popular</button>
+                <button class="pill" data-query="Action">Action</button>
+                <button class="pill" data-query="Bollywood">Bollywood</button>
+                <button class="pill" data-query="Premium">Premium</button>
+            </div>
+
+            <div id="movieGrid" class="movie-grid">
+                <p class="initial-message">Select a category or search for movies.</p>
+            </div>
+
+            <h2 class="section-title">My Watchlist</h2>
+            <div id="watchlistGrid" class="movie-grid watchlist-grid">
+                <p class="initial-message">Your watchlist is empty. Add some movies!</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
